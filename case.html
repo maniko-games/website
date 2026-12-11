@@ -129,13 +129,26 @@
             renderGrid(filtered);
         };
 
+        // Real browser "back"; if the page was opened directly (no history), go home instead
+        window.goBack = function() {
+            if (window.history.length > 1 && document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = "hotwheels.html";
+            }
+        };
+
         // --- 2. THE RENDER LOGIC ---
         function renderGrid(cars) {
             const grid = document.getElementById("cars-grid");
             grid.innerHTML = "";
 
             if (cars.length === 0) {
-                grid.innerHTML = "<p>No cars found for this case.</p>";
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; margin-top: 20px;">
+                        <p>No cars found for this case.</p>
+                        <button onclick="goBack()" class="filter-btn" style="margin-top: 10px;">← Back</button>
+                    </div>`;
                 return;
             }
 

@@ -26,6 +26,17 @@ async function checkAdminRole(uid) {
     return userDoc.exists() && userDoc.data().role === "admin";
 }
 
+// Primary type of a car: label + color. Treasure Hunts take priority.
+export function getCarType(car) {
+    if (car["Super TH"]) return { label: "Super Treasure Hunt", color: "#e67e22" };
+    if (car["TH"]) return { label: "Treasure Hunt", color: "#95a5a6" };
+    if (car["Premium"]) return { label: "Premium", color: "#D4AF37" };
+    if (car["Silver Series"]) return { label: "Silver Series", color: "#808285" };
+    if (car["Color Shifter"]) return { label: "Color Shifter", color: "#0071CE" };
+    if (car["Multipack Exclusive"]) return { label: "Multipack Exclusive", color: "#E31B23" };
+    return { label: "Mainline", color: "#666" };
+}
+
 // 1. The font-shrinker you just perfected
 export function adjustFontSizes() {
     const titles = document.querySelectorAll('#cars-grid h3');
