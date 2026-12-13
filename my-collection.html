@@ -55,7 +55,7 @@
 
     <script type="module">
         import { injectSharedUI } from './components.js';
-        import { auth, db, adjustFontSizes } from './app.js';
+        import { auth, db, adjustFontSizes, getCarType } from './app.js';
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
@@ -174,7 +174,8 @@
 
             cars.forEach(car => {
                 const ext = car.ImageExt || "jpg";
-                
+                const type = getCarType(car);
+
                 // --- 1. NEW: Generate clickable links for each case ---
                 const cases = Array.isArray(car.Case) ? car.Case : [car.Case];
                 const caseLinks = cases.map(c => 
@@ -192,7 +193,8 @@
                         <img src="Cars/${car.id}.${ext}" loading="lazy" style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
                     <h3>${car.Model}</h3>
-                    
+                    <p style="font-size: 0.85em; font-weight: bold; color: ${type.color}; margin: 4px 0 0;">${type.label}</p>
+
                     <p style="font-size: 0.85em; color: #666; margin-top: 8px;">
                         <strong>Case:</strong> ${caseLinks}
                     </p>

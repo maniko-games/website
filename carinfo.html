@@ -55,7 +55,7 @@
 
     <script type="module">
         import { injectSharedUI } from './components.js';
-        import { app, db, adjustFontSizes } from './app.js';
+        import { app, db, adjustFontSizes, getCarType } from './app.js';
         import { doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { firebaseConfig } from './app.js';
@@ -181,7 +181,8 @@
                     seriesEl.innerText = "Series: Error loading";
                 }
             } else {
-                seriesEl.innerText = "Series: Mainline";
+                // No series reference: the type line below already says what it is
+                seriesEl.style.display = "none";
             }
 
             // 5. Render Type & Special Status Icons
@@ -189,7 +190,11 @@
             const iconContainer = document.getElementById("car-icons");
 
             // --- A. TEXT CATEGORY (Pick the primary one) ---
-            if (data["Premium"]) {
+            if (data["Super TH"] || data["TH"]) {
+                const t = getCarType(data);
+                typeDiv.innerText = t.label;
+                typeDiv.style.color = t.color;
+            } else if (data["Premium"]) {
                 typeDiv.innerText = "Premium";
                 typeDiv.style.color = "#D4AF37"; // A deeper gold for readability
             } else if (data["Silver Series"]) {
